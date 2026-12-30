@@ -1,4 +1,4 @@
-![Project 1: Text-to-SQL — Natural Language to Structured Query Engine](assets/header.png)
+![Project 1: Text-to-SQL — Natural Language to Structured Query Engine](assets/header.jpeg)
 
 # Text-to-SQL Generator (Project 1 — LLM Application Engineer Internship)
 
