@@ -4,6 +4,11 @@
 
 An end-to-end LangChain application built for **Innomatics Research Labs** (extending **Project 1** into a production-ready **Text-to-SQL Generator**). Powered by Gemini (`gemini-3.5-flash-lite`), the pipeline enforces strict schema grounding, flags missing schema details or ambiguous terms without fabricating columns or criteria, blocks unsafe inputs and mutating/stacked SQL via guardrails, caches normalized queries in Redis (`redis:7-alpine`), traces executions in Langfuse, serves an interactive **Gradio** UI, and produces a structured `QueryAuditTicket` alongside the required JSON output schema.
 
+## Links & Demo
+- **GitHub Repository:** https://github.com/leonardphokane/text-to-sql-guardrails-redis
+- **Video Presentation:** https://drive.google.com/file/d/1XBR3GWG6VdUhbKTdDAYkiQ9LOAEAtIjn/view?usp=sharing
+- **LinkedIn Post:** https://www.linkedin.com/posts/leonard-phokane_texttosql-llm-langchain-ugcPost-7544427758345515009-XOwf/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD730OsBnvEYWU349z_YnmwTBl8CdL1d25Q
+
 ---
 
 ## 1. Problem Understanding & End-to-End Flow
@@ -43,6 +48,7 @@ Natural Language Question + Database Schema Context
 ## 2. Project Structure & Workflow Mapping
 
 - `assets/header.png`: Project banner artwork (with `assets/header.jpeg` from Project 1).
+- `assets/sample-output.jpeg`: Screenshot of the Gradio UI showing a live query execution, guardrail status, Redis cache key, and structured audit ticket JSON.
 - `llm_setup.py` (**Steps 2–3**): Loads environment variables via `python-dotenv` and initializes the Gemini chat model (`gemini-3.5-flash-lite`) using `init_chat_model()`.
 - `prompts_and_parsers.py` (**Step 4**): Defines `SqlGenerationResult` (`PydanticOutputParser`), `StrOutputParser`, `CommaSeparatedListOutputParser`, and the main `ChatPromptTemplate`.
 - `analysis_chains.py` (**Steps 5–6**): Implements focused single-task chains (`schema_chain`, `ambiguity_chain`, `tables_chain`, `conditions_chain`) executed concurrently via `RunnableParallel` with `RunnablePassthrough`.
@@ -71,7 +77,7 @@ Natural Language Question + Database Schema Context
 
 3. **Install dependencies** (PowerShell):
    ```powershell
-   pip install langchain langchain-core langchain-google-genai grandalf pydantic python-dotenv redis langfuse gradio
+   pip install -r requirements.txt
    ```
 
 4. **Configure environment variables in `.env` (excluded via `.gitignore`)**:
