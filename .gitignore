@@ -1,5 +1,11 @@
-.venv/
-.env
+﻿.env
+.env.*
+!.env.example
 __pycache__/
-*.pyc
-.vs/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
